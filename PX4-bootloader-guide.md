@@ -4,6 +4,7 @@
 ## Compiling
 Steps:
 1. run `git clone git@github.com:nusrobomaster/PX4-Bootloader.git --recursive`
+1. `cd PX4-Bootloader` to enter directory
 1. run `make robomaster_dev_a_bl` for dev board A bootloader or `make robomaster_dev_c_bl` for dev board C bootloader
 1. `cd build` and then cd into robomaster_dev_x_bl, there should be a robomaster_dev_x_bl.bin file inside (x can be either a or c)
 
