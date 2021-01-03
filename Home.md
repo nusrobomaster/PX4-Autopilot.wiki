@@ -1,8 +1,6 @@
-# INCOMPLETE DON'T USE YET
+Welcome to the NUS ROBOMASTERS PX4-Autopilot wiki!
 
-Welcome to the PX4-Autopilot wiki!
-
-For our development, the Ubuntu is the best environment to develop. It is highly encouraged that all members use Ubuntu as the following instructions were tested successfully on Ubuntu.
+For our development, Ubuntu is the best environment. It is highly encouraged that all members use Ubuntu as the following instructions were tested successfully on Ubuntu.
 
 This setup is a long process so be patient and follow each command diligently. 
 
@@ -236,21 +234,92 @@ its dependencies:
 
       `./gradlew assemble`
 
-      
-      
+    
+8. Now we begin to work with our code. Make a directory, ideally 'robomasters' and clone the following directories and perform the following commands. 
+   
+      `cd` --- to move to the root directory
+
+      `mkdir robomasters`
+ 
+      `cd robomasters`
+
+      `git clone --recursive https://github.com/nusrobomaster/PX4-Autopilot.git`
+
+      `cd PX4-Autopilot`
+
+      `git checkout dev/huimin-dev-a-v2-fix-sh-hardfault`. --- just hit _Tab_ if you don't want to type the while thing
+ 
+      The above branch as the bin file.
+ 
+      Type `make` and double _Tab_ to list the available boards. You should see something like robomaster-dev-a or something.
+
+      `make board-name`  --- replace _board-name_ with the dev a board. This will make the bin file.
+
+      (If you get an error saying that python is not detected, it’s most likely that it is not linked. So use the following command)
+
+      `sudo ln -s /usr/bin/python3 /usr/bin/python`
+
+       Move out of the directory before moving onto the next step.
+
+      `cd ..`
+
+      Clone the boatloader repository.
+
+      `git clone --recursive https://github.com/nusrobomaster/PX4-Bootloader.git`
+
+      `cd PX4-Bootloader`
+
+      `make`  -- this will make the bootloader.
 
 
-Install fast-cdr and fast-ddd (best perform source installation) (https://buildmedia.readthedocs.org/media/pdf/eprosima-fast-rtps/latest/eprosima-fast-rtps.pdf)
-(https://github.com/eProsima/Fast-DDS)
-While installing gradle use version openjdk v11cd Install gradle version 6.7.1
-Git clone px4-autopilot from robomasters GitHub (dev Huimin dev a v2 branch) 
-Make the bin file
-(if your python is not detected, it’s most likely that it is not linked. So use the following command)
-sudo ln -s /usr/bin/python3 /usr/bin/python
-Upload the boot loader of NuttX first before (nus robomaster px4 bootloader) checkout Huimin branch
-dfu-util -a 0 --dfuse-address 0x08000000 -D nuttx.bin. (no need this thing anymore)
-Before bootloading and uploading, one should short the circuit to put it in flash mode
-Make robomaster_dev-a upload from the robomaster autopilot repo 
-minicom -D /dev/ttyACM0
-Ctrl+A, Z, U to format
+9. Lastly, we should be able to upload and flash the board now.
+
+      Move into the PX4-Autopilot directory from where you are.
+
+      `cd ..`
+
+      `cd PX4-Autopilot`
+    
+      Now connect the board via USB. If it's the first time flashing put it into flashing mode by shorting the circuit. We will give you a demonstration. You should see an LED flashing. 
+
+      Enter the following command.
+
+      `make robomaster_dev-a upload`
+
+      This should do all the work for you. Now install `minicom` which will let us communicate with shell on the board.
+
+      `sudo apt install minicom`
+
+      The following command will open a new terminal with the shell running on it.
+
+      `minicom -D /dev/ttyACM0`
+
+      **USB console startup.** When using a USB console, the start-up sequence differs a little: In this case, you are required to **press ENTER three times.** Then NSH prompt will appear as described above. This is required for the following reasons:
+
+       1. This assures that the USB connection is stable. The USB connection may be made, broken, and re-established a few times if the USB cable is not yet fully seated. Waiting for ENTER to be pressed three times assures that the connection is stable.
+
+       2. The establishment of the connection is two step process: First, the USB serial connection is made with the host PC. Then the application that uses the serial interface is started on the host. When the serial connection is established on the host, the host operating system may send several AT modem commands to the host depending upon how the host serial port is configured. By waiting for ENTER to be pressed three consecutive times, all of these modem commands will go to the bit-bucket and will not be interpreted as NSH command input.
+
+       3. Similarly, in the second step when the applications is started, there may be additional AT modem commands sent out the serial port. Most serial terminal programs will do this unless they are specifically configured to suppress the modem command output. Waiting for the ENTER input eliminates the invalid command errors from both (2) and (3).
+
+       4. Finally, if NSH did not wait for some positive indication that the serial terminal program is up and running, then the output of the NSH greeting and initial NSH prompt would be lost. 
+
+   (The above numbered list is quoted from Apache NuttX docs.) 
+
+   
+       You shell will not be aligned. To align the returns, `CTRL+A`, `Z` and `U`. Your shell should now be aligned.
+
+10. To see the available commands. 
+     
+     `help`
+
+     To light-up one of the on-board LEDs,
+
+     `gpio write G 2 0 --force`
+
+
+Now you're ready to begin programming.
+
+Tip, for script writers, _nsh_ doesn't use `printf()`. Use `nsh_output(vtbl, "Hello, World!");` instead.
+
 
