@@ -99,6 +99,8 @@ make`
 
     Now you'll have to restart your computer.
 
+   ###  Cross-Compiler
+
     We will now make a cross-compiler. This means that we are making code for a platform different from the one you're currently developing. We'll be using the GCC compiler. Follow the commands below for installation:
 
     `sudo apt-get install -y gcc-8-arm-linux-gnueabihf g++-8-arm-linux-gnueabihf`
@@ -112,14 +114,27 @@ make`
     If the last command returns saying that no configuration is possible or something, it's fine.
 
 
-    Clang installation:
+    ### Clang installation:
 
     `sudo apt-get install clang`
 
 
+    ### ROS/Gazebo Installation.
 
+    This will install the Robot Operating System and Gazebo simulation.
 
+    To install the development toolchain:
 
+    1. Download the script in a bash shell: 
+
+    `wget https://raw.githubusercontent.com/PX4/Devguide/master/build_scripts/ubuntu_sim_ros_melodic.sh`
+    2. Run the script:
+ 
+    `bash ubuntu_sim_ros_melodic.sh`
+
+    You may need to acknowledge some prompts as the script progresses. Press _Enter_.
+    
+7. Now is the tricky part.
 
 
 
