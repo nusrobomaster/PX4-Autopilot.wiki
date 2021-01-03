@@ -1,3 +1,6 @@
+## Perquisite's
+1. arm-none-eabi-gcc installed
+
 ## Compiling
 Steps:
 1. run `git clone git@github.com:nusrobomaster/PX4-Bootloader.git --recursive`
