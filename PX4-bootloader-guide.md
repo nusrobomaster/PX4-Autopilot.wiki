@@ -8,6 +8,10 @@ Steps:
 1. `cd build` and then cd into robomaster_dev_x_bl, there should be a robomaster_dev_x_bl.bin file inside (x can be either a or c)
 
 ## Flashing
+### Dev board A
+Steps:
+1. TODO
+
 ### Dev board C
 Steps:
 1. short the top two pins on the dev board C boot port to enter bootloader mode
