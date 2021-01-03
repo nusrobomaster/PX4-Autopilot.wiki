@@ -134,8 +134,110 @@ make`
 
     You may need to acknowledge some prompts as the script progresses. Press _Enter_.
     
-7. Now is the tricky part.
+7. ### FAST RTPS installation
 
+    Now is the tricky part. If this step goes wrong the debugging of errors is very tedious.
+
+    You might already have the following packages but do install just to make sure.
+
+    `sudo apt install cmake g++ python3-pip wget git` 
+
+    `sudo apt install libasio-dev libtinyxml2-dev`
+
+    `sudo apt install libssl-dev`
+
+    `pip3 install -U colcon-common-extensions vcstool`    
+
+     Create a Fast-DDS directory and download the repos file that will be used to install eProsima Fast DDS and
+its dependencies:
+
+     `mkdir ~/Fast-DDS` ---- Don't worry about the file location, the '~' character takes care of it
+
+     `cd ~/Fast-DDS`
+
+     `wget https://raw.githubusercontent.com/eProsima/Fast-DDS/master/fastrtps.repos`
+
+     `mkdir src`
+
+     `vcs import src < fastrtps.repos`
+
+     `colcon build`
+
+     `echo 'source ~/Fast-DDS/install/setup.bash' >> ~/.bashrc` ---- this will run a colcon instance every time the terminal is open.
+
+     ### Fast DDS-Gen installation
+
+     This requires Java version 11 and gradle.
+
+     Installing Java:
+   
+     `sudo apt install default-jdk`
+
+     Configuring it to version 11:
+
+     `update-alternatives --config java`
+
+     This will bring up an interactive shell. Press the number that corresponds to version 11 and press _Enter_.
+
+     #Gradle Installation
+
+     Follow the following commands:
+  
+     `VERSION=6.5.1`
+
+     `wget https://services.gradle.org/distributions/gradle-${VERSION}-bin.zip -P /tmp`
+
+     `sudo unzip -d /opt/gradle /tmp/gradle-${VERSION}-bin.zip`
+
+     `sudo ln -s /opt/gradle/gradle-${VERSION} /opt/gradle/latest`
+
+     We will setup the environment variable. We will use a traditional text editor **vim**. You can use any text editor that you're familiar with too, just take note of the file locations.
+
+     `sudo apt install vim`
+
+     `sudo vim /etc/profile.d/gradle.sh` ----- This will take you inside the vim editor interface.
+
+      This editor is very old and can only be operated by keyboard commands.
+
+      Press the key _i_ on your keyboard to enter edit mode.
+
+      Now paste the following configuration:
+    
+      `export GRADLE_HOME=/opt/gradle/latest`
+      `export PATH=${GRADLE_HOME}/bin:${PATH}`
+
+      Press the _Esc_ key to exit edit mode.
+
+      Now type `:wq` and hit `Enter`. This will write and quit the file, meaning that it's saved.
+
+      We give the script execute rights, so that it can be run. 
+
+      `sudo chmod +x /etc/profile.d/gradle.sh`. ---- chmod modifies the permission of files and folders.
+
+      Lastly source the file:
+     
+      `source /etc/profile.d/gradle.sh`
+
+      To verify:
+  
+      `gradle -v`.  ---- it should return the version your using.
+
+      Remember that we are still in the Fast DDS-Gen installation.
+ 
+      Compile Fast DDS-Gen by following the steps below:
+
+      `cd ~`
+
+      `git clone --recursive https://github.com/eProsima/Fast-DDS-Gen.git`
+
+      `cd Fast-DDS-Gen`
+
+      `gradle assemble`
+
+      `./gradlew assemble`
+
+      
+      
 
 
 Install fast-cdr and fast-ddd (best perform source installation) (https://buildmedia.readthedocs.org/media/pdf/eprosima-fast-rtps/latest/eprosima-fast-rtps.pdf)
