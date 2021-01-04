@@ -45,8 +45,9 @@ libexpat-dev gcc-multilib g++-multilib picocom u-boot-tools util-linux
  
     `cd tools/kconfig-frontends`
 
-    `./configure --enable-mconf --disable-nconf --disable-gconf --enable-qconf --prefix=/usr
-make`
+    `./configure --enable-mconf --disable-nconf --disable-gconf --enable-qconf --prefix=/usr`
+
+     `make``
 
     `sudo make install`
 
