@@ -4,7 +4,7 @@ For our development, Ubuntu is the best environment. It is highly encouraged tha
 
 This setup is a long process so be patient and follow each command diligently. 
 
-# Procedure to setup Nuttx for developing
+# Procedure to setup the entire environment for developing
 1. Gperf installation
 
    `sudo apt-get install -y gperf`
