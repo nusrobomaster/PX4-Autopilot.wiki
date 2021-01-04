@@ -249,7 +249,7 @@ its dependencies:
 
       `cd PX4-Autopilot`
 
-      `git checkout dev/huimin-dev-a-v2-fix-sh-hardfault`. --- just hit _Tab_ if you don't want to type the while thing
+      `git checkout rm2021`. --- just hit _Tab_ if you don't want to type the while thing
  
       The above branch as the bin file.
  
