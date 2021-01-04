@@ -22,6 +22,9 @@ libgmp-dev libmpc-dev libmpfr-dev libisl-dev binutils-dev libelf-dev \
 libexpat-dev gcc-multilib g++-multilib picocom u-boot-tools util-linux
 `
 
+If the command doesn't work go to this link and copy the same command: [link](https://nuttx.apache.org/docs/latest/quickstart/install.html)
+
+
     `sudo apt install kconfig-frontends` -  gives you the interactive frontend for configuration.
 
     `sudo apt install gcc-arm-none-eabi binutils-arm-none-eabi` -  the toolchain to aid our development for ARM architecture.
