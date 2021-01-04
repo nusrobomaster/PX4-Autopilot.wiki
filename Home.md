@@ -19,7 +19,8 @@ This setup is a long process so be patient and follow each command diligently.
 bison flex gettext texinfo libncurses5-dev libncursesw5-dev \
 gperf automake libtool pkg-config build-essential gperf genromfs \
 libgmp-dev libmpc-dev libmpfr-dev libisl-dev binutils-dev libelf-dev \
-libexpat-dev gcc-multilib g++-multilib picocom u-boot-tools util-linux`
+libexpat-dev gcc-multilib g++-multilib picocom u-boot-tools util-linux
+`
 
     `sudo apt install kconfig-frontends` -  gives you the interactive frontend for configuration.
 
